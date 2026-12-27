@@ -18,7 +18,7 @@ An Alma plugin that manages **`deveco acp`** (DevEco Code CLI) as a native Alma 
 
 The npm JS launcher (`@deveco/deveco-code/bin/deveco`) runs an AVX2 check via PowerShell on every invocation on Windows. This plugin automatically resolves the native `deveco.exe` (or platform binary) directly from `DEVECO_BIN_PATH` or your Node global `node_modules` directories (matching `@deveco/deveco-code/postinstall.mjs`), falling back to `deveco` on `PATH`.
 
-Unlike Doubao CLI, `deveco acp` natively accepts Alma's ACP `initialize` payload without requiring `clientInfo`, so **no stdio bridge script is needed**.
+The plugin launches the resolved native binary through the bundled zero-dependency stdio bridge (`acp-bridge.mjs`), which normalizes Alma's `initialize.params.clientCapabilities.elicitation` boolean flags (e.g. `{ form: true }`) into ACP-compliant objects (`{ form: {} }`) so DevEco Code CLI's strict Zod schema accepts the handshake. Once Alma sends object capabilities natively, the bridge passes them through untouched.
 
 ## Commands
 
@@ -64,4 +64,4 @@ Available under **Settings → Plugins → DevEco ACP Provider**:
 
 ## Sharing via GitHub
 
-Push this folder (`manifest.json`, `main.ts`, `README.md`) to a GitHub repository. Others can install it in Alma via **Settings → Plugins → Install → GitHub URL**.
+Push this folder (`manifest.json`, `main.ts`, `acp-bridge.mjs`, `README.md`) to a GitHub repository. Others can install it in Alma via **Settings → Plugins → Install → GitHub URL**.

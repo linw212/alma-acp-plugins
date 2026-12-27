@@ -57,6 +57,8 @@ interface SyncResult {
   providerName: string;
   command: string;
   commandSource: ResolvedBinary['source'];
+  acpCommand: string;
+  acpArgs: string[];
   args: string[];
   discoveredCount: number;
   enabledCount: number;
@@ -1032,6 +1034,14 @@ function resolveDevecoBinary(overridePath?: string): ResolvedBinary {
   };
 }
 
+function resolveNodeRuntime(): string {
+  const base = path.basename(process.execPath).toLowerCase();
+  if (/^(node|bun)(\.exe)?$/.test(base)) {
+    return process.execPath;
+  }
+  return 'node';
+}
+
 function buildAcpArgs(pure: boolean, printLogs: boolean, logLevelRaw: string): string[] {
   const args = ['acp'];
   if (pure) args.push('--pure');
@@ -1498,7 +1508,10 @@ export async function activate(context: any): Promise<Disposable> {
     const { notify = false, refreshModels = true, retries = 0 } = options;
     const cfg = getConfig();
     const binary = resolveDevecoBinary(cfg.binaryPath);
-    const acpArgs = buildAcpArgs(cfg.pure, cfg.printLogs, cfg.logLevel);
+    const runtimeCommand = resolveNodeRuntime();
+    const bridgeScript = path.join(context.extensionPath, 'acp-bridge.mjs');
+    const devecoArgs = buildAcpArgs(cfg.pure, cfg.printLogs, cfg.logLevel);
+    const bridgeArgs = [bridgeScript, '--', binary.command, ...devecoArgs];
 
     const providers = (await almaApiRequest('/api/providers', { method: 'GET' }, { retries })) || [];
     const existing = Array.isArray(providers)
@@ -1515,13 +1528,13 @@ export async function activate(context: any): Promise<Disposable> {
           type: 'acp',
           apiKey: 'acp-provider',
           enabled: true,
-          acpCommand: binary.command,
-          acpArgs,
+          acpCommand: runtimeCommand,
+          acpArgs: bridgeArgs,
         }),
       });
       action = 'created';
       context.logger.info(
-        `Created ACP provider '${cfg.providerId}' (${cfg.providerName}) using ${binary.command} (${binary.source})`,
+        `Created ACP provider '${cfg.providerId}' (${cfg.providerName}) using ${binary.command} (${binary.source}) via ${bridgeScript}`,
       );
     } else {
       await almaApiRequest(`/api/providers/${encodeURIComponent(cfg.providerId)}`, {
@@ -1529,14 +1542,14 @@ export async function activate(context: any): Promise<Disposable> {
         body: JSON.stringify({
           name: cfg.providerName,
           apiKey: existing.apiKey || 'acp-provider',
-          acpCommand: binary.command,
-          acpArgs,
+          acpCommand: runtimeCommand,
+          acpArgs: bridgeArgs,
           enabled: existing.enabled ?? true,
         }),
       });
       action = 'updated';
       context.logger.info(
-        `Updated ACP provider '${cfg.providerId}' (${cfg.providerName}) using ${binary.command} (${binary.source})`,
+        `Updated ACP provider '${cfg.providerId}' (${cfg.providerName}) using ${binary.command} (${binary.source}) via ${bridgeScript}`,
       );
     }
 
@@ -1594,7 +1607,7 @@ export async function activate(context: any): Promise<Disposable> {
           context.logger.info(
             `Alma /models/fetch timed out for '${cfg.providerId}', falling back to direct 75s ACP probe...`,
           );
-          const probe = await probeAcpModels(binary.command, acpArgs, 75000);
+          const probe = await probeAcpModels(binary.command, devecoArgs, 75000);
           if (probe.ok) {
             if (probe.models.length > 0) {
               const discoveredIds = probe.models.map((m) => m.id);
@@ -1657,8 +1670,8 @@ export async function activate(context: any): Promise<Disposable> {
 
     if (notify && !authWarning && !modelFetchError) {
       const summary = refreshModels
-        ? `DevEco ACP ${action}: ${discoveredCount} models discovered (${enabledCount} enabled, args: ${acpArgs.join(' ')}).`
-        : `DevEco ACP ${action} (args: ${acpArgs.join(' ')}).`;
+        ? `DevEco ACP ${action}: ${discoveredCount} models discovered (${enabledCount} enabled, args: ${devecoArgs.join(' ')}).`
+        : `DevEco ACP ${action} (args: ${devecoArgs.join(' ')}).`;
       context.ui.showNotification(summary, { type: 'success' });
     }
 
@@ -1669,7 +1682,9 @@ export async function activate(context: any): Promise<Disposable> {
       providerName: cfg.providerName,
       command: binary.command,
       commandSource: binary.source,
-      args: acpArgs,
+      acpCommand: runtimeCommand,
+      acpArgs: bridgeArgs,
+      args: devecoArgs,
       discoveredCount,
       enabledCount,
       ...(authWarning ? { authWarning } : {}),

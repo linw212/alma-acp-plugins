@@ -6,7 +6,7 @@
 
 | 插件目录 | 版本 | 说明 |
 | --- | --- | --- |
-| `deveco-acp-provider` | `1.1.0` | 对接 DevEco Code CLI（`@deveco/deveco-code`），支持模型同步、登录状态检查、连接测试与 24h / 周 / 月额度查询 |
+| `deveco-acp-provider` | `1.1.1` | 对接 DevEco Code CLI（`@deveco/deveco-code`），内置 stdio 桥接脚本兼容 Alma `initialize` 能力字段，支持模型同步、登录状态检查、连接测试与 24h / 周 / 月额度查询 |
 | `mcode-acp-provider` | `1.1.0` | 对接 MiniMax Code CLI（`mcode`），支持模型同步、余额 / Token Plan 额度查询、7 天签到卡片与每日自动签到 |
 | `doubao-acp-provider` | `1.0.0` | 对接豆包 CLI（`doubao`），内置 stdio 桥接脚本自动补齐 `clientInfo` 并直连原生二进制 |
 | `acp-quota-hub` | `1.1.0` | 单图标聚合入口与统一侧边面板「ACP 额度总览」，自动发现注册 `<pluginId>.refreshQuota` 的自研插件与 Alma 内置 ACP（如 Antigravity CLI、Codex CLI、Claude Code） |

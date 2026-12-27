@@ -1,7 +1,7 @@
 {
   "id": "deveco-acp-provider",
   "name": "DevEco ACP Provider",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Manages DevEco Code CLI (deveco acp) as a native ACP model provider in Alma with automatic native binary detection, login verification, model discovery, and live quota & usage display.",
   "author": "linwan",
   "main": "main.ts",
