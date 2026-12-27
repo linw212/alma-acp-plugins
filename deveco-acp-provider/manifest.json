@@ -1,0 +1,119 @@
+{
+  "id": "deveco-acp-provider",
+  "name": "DevEco ACP Provider",
+  "version": "1.1.0",
+  "description": "Manages DevEco Code CLI (deveco acp) as a native ACP model provider in Alma with automatic native binary detection, login verification, model discovery, and live quota & usage display.",
+  "author": "linwan",
+  "main": "main.ts",
+  "engines": {
+    "alma": ">=0.1.0"
+  },
+  "type": ["provider", "integration", "ui"],
+  "permissions": [
+    "providers:manage",
+    "network:localhost",
+    "process:spawn",
+    "notifications",
+    "settings:read",
+    "settings:write"
+  ],
+  "activationEvents": ["onStartup"],
+  "keywords": ["deveco", "harmonyos", "opencode", "acp", "provider", "cli"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "sync",
+        "title": "Sync DevEco ACP Provider & Models",
+        "category": "DevEco ACP"
+      },
+      {
+        "id": "authStatus",
+        "title": "Check DevEco Login Status",
+        "category": "DevEco ACP"
+      },
+      {
+        "id": "test",
+        "title": "Test DevEco ACP Connection",
+        "category": "DevEco ACP"
+      },
+      {
+        "id": "configure",
+        "title": "Configure DevEco ACP Options",
+        "category": "DevEco ACP"
+      },
+      {
+        "id": "remove",
+        "title": "Remove DevEco ACP Provider",
+        "category": "DevEco ACP"
+      },
+      {
+        "id": "quota",
+        "title": "Show DevEco Quota & Usage",
+        "category": "DevEco ACP"
+      },
+      {
+        "id": "refreshQuota",
+        "title": "Refresh DevEco Quota",
+        "category": "DevEco ACP"
+      }
+    ],
+    "configuration": {
+      "title": "DevEco ACP Provider",
+      "properties": {
+        "providerId": {
+          "type": "string",
+          "default": "deveco-acp",
+          "description": "Provider ID registered in Alma (default: deveco-acp)"
+        },
+        "providerName": {
+          "type": "string",
+          "default": "DevEco Code (ACP)",
+          "description": "Display name shown in Alma Settings -> Providers and model picker"
+        },
+        "binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override path to native deveco executable. Leave blank to auto-detect the native binary."
+        },
+        "pure": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pass --pure to run deveco acp without external DevEco plugins"
+        },
+        "printLogs": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pass --print-logs to emit DevEco diagnostic logs to stderr"
+        },
+        "logLevel": {
+          "type": "string",
+          "default": "",
+          "enum": ["", "DEBUG", "INFO", "WARN", "ERROR"],
+          "description": "Optional --log-level passed to deveco acp (leave empty for default)"
+        },
+        "autoSyncOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically ensure the DevEco ACP provider exists and refresh models on Alma startup"
+        },
+        "autoEnableNewModels": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically enable discovered models when none (or only the fallback default) are enabled"
+        },
+        "showQuotaStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show DevEco quota in the chat composer status bar"
+        },
+        "quotaRefreshIntervalMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Auto-refresh DevEco quota every N minutes (0 to disable periodic refresh)"
+        }
+      }
+    }
+  }
+}

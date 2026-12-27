@@ -1,0 +1,61 @@
+{
+  "id": "acp-quota-hub",
+  "name": "ACP Quota Hub",
+  "version": "1.1.0",
+  "description": "Unified single-icon composer button and side panel aggregating live quotas, credit balances, usage stats, and daily check-ins across custom ACP plugins and Alma built-in ACP providers (Antigravity, Codex, Claude Code, etc.).",
+  "author": "linwan",
+  "main": "main.ts",
+  "engines": {
+    "alma": ">=0.1.0"
+  },
+  "type": ["ui", "integration"],
+  "permissions": [
+    "network:localhost",
+    "notifications",
+    "settings:read",
+    "settings:write"
+  ],
+  "activationEvents": ["onStartup"],
+  "keywords": ["acp", "quota", "usage", "balance", "checkin", "deveco", "mcode", "antigravity", "codex", "claude", "hub"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "open",
+        "title": "Open ACP Quota Hub",
+        "category": "ACP Quota Hub"
+      },
+      {
+        "id": "refreshAll",
+        "title": "Refresh All ACP Quotas",
+        "category": "ACP Quota Hub"
+      },
+      {
+        "id": "checkinAll",
+        "title": "Run All ACP Daily Check-ins",
+        "category": "ACP Quota Hub"
+      }
+    ],
+    "configuration": {
+      "title": "ACP Quota Hub",
+      "properties": {
+        "showToolbarButton": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the compact single-icon ACP Quota Hub button in the chat composer toolbar"
+        },
+        "refreshIntervalMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Auto-refresh all discovered ACP quotas every N minutes (0 to disable)"
+        },
+        "includeBuiltinAcp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include Alma built-in ACP providers (e.g. Antigravity CLI, Codex CLI, Claude Code) via Alma /api/quotas"
+        }
+      }
+    }
+  }
+}

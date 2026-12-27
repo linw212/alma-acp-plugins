@@ -1,0 +1,92 @@
+{
+  "id": "doubao-acp-provider",
+  "name": "Doubao ACP Provider",
+  "version": "1.0.0",
+  "description": "Manages Doubao CLI (doubao acp serve) as a native ACP model provider in Alma with automatic native binary detection, auth checks, and model/effort discovery.",
+  "author": "linwan",
+  "main": "main.ts",
+  "engines": {
+    "alma": ">=0.1.0"
+  },
+  "type": ["provider", "integration"],
+  "permissions": [
+    "providers:manage",
+    "network:localhost",
+    "process:spawn",
+    "notifications",
+    "settings:read",
+    "settings:write"
+  ],
+  "activationEvents": ["onStartup"],
+  "keywords": ["doubao", "acp", "provider", "cli"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "sync",
+        "title": "Sync Doubao ACP Provider & Models",
+        "category": "Doubao ACP"
+      },
+      {
+        "id": "authStatus",
+        "title": "Check Doubao Login Status",
+        "category": "Doubao ACP"
+      },
+      {
+        "id": "test",
+        "title": "Test Doubao ACP Connection",
+        "category": "Doubao ACP"
+      },
+      {
+        "id": "configure",
+        "title": "Configure Doubao ACP Permission Mode",
+        "category": "Doubao ACP"
+      },
+      {
+        "id": "remove",
+        "title": "Remove Doubao ACP Provider",
+        "category": "Doubao ACP"
+      }
+    ],
+    "configuration": {
+      "title": "Doubao ACP Provider",
+      "properties": {
+        "providerId": {
+          "type": "string",
+          "default": "doubao-acp",
+          "description": "Provider ID registered in Alma (default: doubao-acp)"
+        },
+        "providerName": {
+          "type": "string",
+          "default": "Doubao CLI (ACP)",
+          "description": "Display name shown in Alma Settings -> Providers and model picker"
+        },
+        "binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override path to the native doubao executable. Leave blank to auto-detect the native binary (avoids npm wrapper update prompts)."
+        },
+        "permissionMode": {
+          "type": "string",
+          "default": "auto",
+          "enum": ["auto", "default", "plan", "bypass_permissions"],
+          "description": "ACP tool permission mode passed to doubao acp serve (--permission-mode)"
+        },
+        "skillDirs": {
+          "type": "string",
+          "default": "",
+          "description": "Optional comma- or newline-separated extra local skill directories passed via --skill-dir"
+        },
+        "autoSyncOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically ensure the Doubao ACP provider exists and refresh models on Alma startup"
+        },
+        "autoEnableNewModels": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically enable all discovered models when the provider has no enabled models yet"
+        }
+      }
+    }
+  }
+}

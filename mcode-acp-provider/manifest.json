@@ -1,0 +1,135 @@
+{
+  "id": "mcode-acp-provider",
+  "name": "MiniMax Code ACP Provider",
+  "version": "1.1.0",
+  "description": "Manages MiniMax Code CLI (mcode acp) as a native ACP model provider in Alma with automatic release-tracking launcher, login verification, model/effort discovery, live Token Plan quota & balance display, and daily check-in.",
+  "author": "linwan",
+  "main": "main.ts",
+  "engines": {
+    "alma": ">=0.1.0"
+  },
+  "type": ["provider", "integration", "ui"],
+  "permissions": [
+    "providers:manage",
+    "network:localhost",
+    "process:spawn",
+    "notifications",
+    "settings:read",
+    "settings:write"
+  ],
+  "activationEvents": ["onStartup"],
+  "keywords": ["mcode", "minimax", "minimax-code", "acp", "provider", "cli"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "sync",
+        "title": "Sync MiniMax Code ACP Provider & Models",
+        "category": "MiniMax Code ACP"
+      },
+      {
+        "id": "authStatus",
+        "title": "Check MiniMax Code Login & Provider Status",
+        "category": "MiniMax Code ACP"
+      },
+      {
+        "id": "test",
+        "title": "Test MiniMax Code ACP Connection",
+        "category": "MiniMax Code ACP"
+      },
+      {
+        "id": "configure",
+        "title": "Configure MiniMax Code ACP Options",
+        "category": "MiniMax Code ACP"
+      },
+      {
+        "id": "remove",
+        "title": "Remove MiniMax Code ACP Provider",
+        "category": "MiniMax Code ACP"
+      },
+      {
+        "id": "quota",
+        "title": "Show MiniMax Code Quota & Balance",
+        "category": "MiniMax Code ACP"
+      },
+      {
+        "id": "refreshQuota",
+        "title": "Refresh MiniMax Code Quota & Balance",
+        "category": "MiniMax Code ACP"
+      },
+      {
+        "id": "checkin",
+        "title": "MiniMax Code Daily Check-in",
+        "category": "MiniMax Code ACP"
+      }
+    ],
+    "configuration": {
+      "title": "MiniMax Code ACP Provider",
+      "properties": {
+        "providerId": {
+          "type": "string",
+          "default": "mcode-acp",
+          "description": "Provider ID registered in Alma (default: mcode-acp)"
+        },
+        "providerName": {
+          "type": "string",
+          "default": "MiniMax Code (ACP)",
+          "description": "Display name shown in Alma Settings -> Providers and model picker"
+        },
+        "binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override path to mcode executable or @minimax-ai/code/cli.js. Leave blank to track ~/.minimax-code/current automatically."
+        },
+        "profile": {
+          "type": "string",
+          "default": "",
+          "description": "Optional --profile <name> (~/.minimax-<name>). Leave blank for default ~/.minimax."
+        },
+        "ptcMode": {
+          "type": "string",
+          "default": "default",
+          "enum": ["default", "on", "off"],
+          "description": "Programmatic Tool Calling mode passed to mcode acp (default = inherit config.yaml, on = --ptc, off = --no-ptc)"
+        },
+        "configPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional --config <path> passed to mcode acp"
+        },
+        "autoSyncOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically ensure the MiniMax Code ACP provider exists and refresh models on Alma startup"
+        },
+        "autoEnableNewModels": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically enable discovered models on initial sync (when none or only the fallback default are enabled)"
+        },
+        "autoEnableScope": {
+          "type": "string",
+          "default": "minimax-and-default",
+          "enum": ["minimax-and-default", "minimax-only", "all"],
+          "description": "Which discovered models are enabled automatically on initial sync while keeping all discovered models available in Settings"
+        },
+        "showQuotaStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show MiniMax Code quota / credit balance in the chat composer status bar"
+        },
+        "quotaRefreshIntervalMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Auto-refresh MiniMax Code quota & balance every N minutes (0 to disable periodic refresh)"
+        },
+        "autoDailyCheckin": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically claim MiniMax Code daily check-in Credits once per day on Alma startup and across day boundaries"
+        }
+      }
+    }
+  }
+}
