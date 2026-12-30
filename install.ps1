@@ -1,5 +1,5 @@
 param(
-    [string[]]$Plugins = @('deveco-acp-provider', 'mcode-acp-provider', 'doubao-acp-provider', 'acp-quota-hub'),
+    [string[]]$Plugins = @('deveco-acp-provider', 'mcode-acp-provider', 'doubao-acp-provider', 'codebuddy-acp-provider', 'acp-quota-hub'),
     [string]$TargetDir = $(if ($env:ALMA_PLUGINS_DIR) { $env:ALMA_PLUGINS_DIR } else { Join-Path $env:USERPROFILE '.config\alma\plugins' }),
     [int]$AlmaPort = $(if ($env:ALMA_PORT) { [int]$env:ALMA_PORT } else { 23001 }),
     [switch]$SkipAlmaApi,
@@ -81,7 +81,7 @@ foreach ($pluginName in $Plugins) {
 
 if (($Plugins -contains 'acp-quota-hub') -and (-not $KeepIndividualBars)) {
     $childSettingsBody = @{ showQuotaStatusBar = $false; quotaRefreshIntervalMinutes = 0 } | ConvertTo-Json
-    foreach ($child in @('deveco-acp-provider', 'mcode-acp-provider')) {
+    foreach ($child in @('deveco-acp-provider', 'mcode-acp-provider', 'codebuddy-acp-provider')) {
         if ($Plugins -contains $child) {
             $childId = $manifests[$child].id
             $null = Invoke-RestMethod -Method Put -Uri "$base/api/plugins/$childId/settings" -ContentType 'application/json' -Body $childSettingsBody -TimeoutSec 10
@@ -127,7 +127,7 @@ if ($hasError) {
 # 6. Optional model sync (non-fatal per provider)
 if ($Sync) {
     Write-Host '=== Syncing Models ==='
-    foreach ($providerPlugin in @('deveco-acp-provider', 'mcode-acp-provider', 'doubao-acp-provider')) {
+    foreach ($providerPlugin in @('deveco-acp-provider', 'mcode-acp-provider', 'doubao-acp-provider', 'codebuddy-acp-provider')) {
         if ($Plugins -contains $providerPlugin) {
             $id = $manifests[$providerPlugin].id
             try {

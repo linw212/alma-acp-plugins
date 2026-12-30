@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PLUGINS_CSV="deveco-acp-provider,mcode-acp-provider,doubao-acp-provider,acp-quota-hub"
+PLUGINS_CSV="deveco-acp-provider,mcode-acp-provider,doubao-acp-provider,codebuddy-acp-provider,acp-quota-hub"
 TARGET_DIR="${ALMA_PLUGINS_DIR:-$HOME/.config/alma/plugins}"
 ALMA_PORT="${ALMA_PORT:-23001}"
 SKIP_ALMA_API=0
@@ -14,7 +14,7 @@ Usage: install.sh [options]
 
 Options:
   --plugins <list>        Comma-separated plugin folder names
-                          (default: deveco-acp-provider,mcode-acp-provider,doubao-acp-provider,acp-quota-hub)
+                          (default: deveco-acp-provider,mcode-acp-provider,doubao-acp-provider,codebuddy-acp-provider,acp-quota-hub)
   --target-dir <dir>      Target Alma plugins directory
                           (default: $ALMA_PLUGINS_DIR or ~/.config/alma/plugins)
   --port <port>           Local Alma HTTP API port (default: $ALMA_PORT or 23001)
@@ -208,7 +208,7 @@ for name in "${PLUGINS[@]}"; do
 done
 
 if contains_plugin "acp-quota-hub" && [[ "$KEEP_INDIVIDUAL_BARS" -eq 0 ]]; then
-  for child in deveco-acp-provider mcode-acp-provider; do
+  for child in deveco-acp-provider mcode-acp-provider codebuddy-acp-provider; do
     if contains_plugin "$child"; then
       child_id="$(read_manifest_field "$SCRIPT_DIR/$child/manifest.json" id)"
       curl -sf --max-time 10 -X PUT "$BASE/api/plugins/$child_id/settings" \
@@ -249,7 +249,7 @@ fi
 if [[ "$SYNC" -eq 1 ]]; then
   echo ""
   echo "=== Syncing Models ==="
-  for provider in deveco-acp-provider mcode-acp-provider doubao-acp-provider; do
+  for provider in deveco-acp-provider mcode-acp-provider doubao-acp-provider codebuddy-acp-provider; do
     if contains_plugin "$provider"; then
       id="$(read_manifest_field "$SCRIPT_DIR/$provider/manifest.json" id)"
       if curl -sf --max-time 60 -X POST "$BASE/api/plugins/execute-command" \
