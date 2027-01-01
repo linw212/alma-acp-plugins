@@ -1,0 +1,109 @@
+{
+  "id": "trae-acp-provider",
+  "name": "TRAE ACP Provider",
+  "version": "1.0.0",
+  "description": "Manages TRAE CLI (traecli / traex) as a native ACP model provider in Alma with automatic launcher resolution, login & credits/plan quota checks via the local app-server, model/effort discovery, and quota hub integration.",
+  "author": "linwan",
+  "main": "main.ts",
+  "engines": {
+    "alma": ">=0.1.0"
+  },
+  "type": ["provider", "integration", "ui"],
+  "permissions": [
+    "providers:manage",
+    "network:localhost",
+    "process:spawn",
+    "notifications",
+    "settings:read",
+    "settings:write"
+  ],
+  "activationEvents": ["onStartup"],
+  "keywords": ["trae", "traecli", "traex", "bytedance", "acp", "provider", "cli"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "sync",
+        "title": "Sync TRAE ACP Provider & Models",
+        "category": "TRAE ACP"
+      },
+      {
+        "id": "authStatus",
+        "title": "Check TRAE Login Status",
+        "category": "TRAE ACP"
+      },
+      {
+        "id": "test",
+        "title": "Test TRAE ACP Connection",
+        "category": "TRAE ACP"
+      },
+      {
+        "id": "configure",
+        "title": "Configure TRAE ACP Options",
+        "category": "TRAE ACP"
+      },
+      {
+        "id": "remove",
+        "title": "Remove TRAE ACP Provider",
+        "category": "TRAE ACP"
+      },
+      {
+        "id": "quota",
+        "title": "Show TRAE Login & Credits",
+        "category": "TRAE ACP"
+      },
+      {
+        "id": "refreshQuota",
+        "title": "Refresh TRAE Login & Credits",
+        "category": "TRAE ACP"
+      }
+    ],
+    "configuration": {
+      "title": "TRAE ACP Provider",
+      "properties": {
+        "providerId": {
+          "type": "string",
+          "default": "trae-acp",
+          "description": "Provider ID registered in Alma (default: trae-acp)"
+        },
+        "providerName": {
+          "type": "string",
+          "default": "TRAE CLI (ACP)",
+          "description": "Display name shown in Alma Settings -> Providers and model picker"
+        },
+        "binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override path to the TRAE CLI executable (traex / traex.exe / traecli). Leave blank to auto-detect from PATH and standard install locations."
+        },
+        "permissionMode": {
+          "type": "string",
+          "default": "auto",
+          "enum": ["auto", "default", "plan", "bypass_permissions"],
+          "description": "Permission mode passed to traecli acp serve via -c permission_mode=<mode>"
+        },
+        "autoSyncOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically ensure the TRAE ACP provider exists and refresh models on Alma startup"
+        },
+        "autoEnableNewModels": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically enable discovered models when none (or only the fallback default) are enabled"
+        },
+        "showQuotaStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show TRAE login status & credits balance in the chat composer status bar"
+        },
+        "quotaRefreshIntervalMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Auto-refresh TRAE login status & credits balance every N minutes (0 to disable periodic refresh)"
+        }
+      }
+    }
+  }
+}

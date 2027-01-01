@@ -1,7 +1,7 @@
 {
   "id": "acp-quota-hub",
   "name": "ACP Quota Hub",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Unified single-icon composer button and side panel aggregating live quotas, credit balances, usage stats, and daily check-ins across custom ACP plugins and Alma built-in ACP providers (Antigravity, Codex, Claude Code, etc.).",
   "author": "linwan",
   "main": "main.ts",
