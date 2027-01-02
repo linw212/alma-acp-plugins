@@ -9,6 +9,7 @@ const FRIENDLY_TITLES: Record<string, string> = {
   'mcode-acp-provider': 'MiniMax Code',
   'codebuddy-acp-provider': 'CodeBuddy Code',
   'trae-acp-provider': 'TRAE CLI',
+  'grok-acp-provider': 'Grok CLI',
 };
 
 const SOURCE_ORDER: Record<string, number> = {
@@ -16,6 +17,7 @@ const SOURCE_ORDER: Record<string, number> = {
   'mcode-acp-provider': 1,
   'codebuddy-acp-provider': 2,
   'trae-acp-provider': 3,
+  'grok-acp-provider': 4,
   'builtin:antigravity-acp': 10,
   'builtin:codex-acp': 11,
   'builtin:claude-code-acp': 12,
@@ -1447,6 +1449,7 @@ export async function activate(context: any): Promise<Disposable> {
       if (discoveredPluginIds.has('mcode-acp-provider')) excludedProviderIds.add('mcode-acp');
       if (discoveredPluginIds.has('codebuddy-acp-provider')) excludedProviderIds.add('codebuddy-acp');
       if (discoveredPluginIds.has('trae-acp-provider')) excludedProviderIds.add('trae-acp');
+      if (discoveredPluginIds.has('grok-acp-provider')) excludedProviderIds.add('grok-acp');
 
       for (const p of providers) {
         if (!p || typeof p.id !== 'string') continue;

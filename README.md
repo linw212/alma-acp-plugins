@@ -11,7 +11,8 @@
 | `doubao-acp-provider` | `1.0.0` | 对接豆包 CLI（`doubao`），内置 stdio 桥接脚本自动补齐 `clientInfo` 并直连原生二进制 |
 | `codebuddy-acp-provider` | `1.0.0` | 对接腾讯 CodeBuddy Code CLI（`codebuddy --acp`），支持模型 / 推理强度自动同步、登录状态检测、连接测试与本地会话用量统计（今日 / 近 7 天 / 累计 credits 与 tokens） |
 | `trae-acp-provider` | `1.0.0` | 对接 TRAE CLI（`traecli` / `traex`，`acp serve`），支持模型 / 推理强度自动同步、登录状态检测、连接测试，并通过本地 app-server 查询 Credits 余额、套餐与限流窗口 |
-| `acp-quota-hub` | `1.1.2` | 单图标聚合入口与统一侧边面板「ACP 额度总览」，自动发现注册 `<pluginId>.refreshQuota` 的自研插件与 Alma 内置 ACP（如 Antigravity CLI、Codex CLI、Claude Code） |
+| `grok-acp-provider` | `1.0.0` | 对接 xAI Grok CLI（`grok agent stdio`），支持模型 / 推理强度自动同步、登录与套餐层级检测、连接测试与本地会话用量统计（今日 / 近 7 天 / 累计 tokens 与成本） |
+| `acp-quota-hub` | `1.1.3` | 单图标聚合入口与统一侧边面板「ACP 额度总览」，自动发现注册 `<pluginId>.refreshQuota` 的自研插件与 Alma 内置 ACP（如 Antigravity CLI、Codex CLI、Claude Code） |
 
 ## 前置条件
 
@@ -22,6 +23,7 @@
 - **豆包 CLI**：安装 `doubao` 并完成登录
 - **CodeBuddy Code**：安装 `@tencent-ai/codebuddy-code`（全局 npm 包）并完成登录
 - **TRAE CLI**：安装官方 TRAE CLI（Windows 默认 `%LOCALAPPDATA%\Programs\TraeCLI\bin\traex.exe`，macOS / Linux 为 PATH 上的 `traecli`）并完成 `traecli login`
+- **Grok CLI**：安装官方 Grok CLI（`curl -fsSL https://x.ai/cli/install.sh | bash`，Windows 默认 `%USERPROFILE%\.grok\bin\grok.exe`）并完成 `grok login`
 
 > Alma 扫描插件目录时只读取包含 `manifest.json` 的一级子目录，根目录下的 `.git`、`README.md`、`install.ps1`、`install.sh` 都会被自动忽略。
 
@@ -38,11 +40,12 @@ https://github.com/linw212/alma-acp-plugins/tree/main/mcode-acp-provider
 https://github.com/linw212/alma-acp-plugins/tree/main/doubao-acp-provider
 https://github.com/linw212/alma-acp-plugins/tree/main/codebuddy-acp-provider
 https://github.com/linw212/alma-acp-plugins/tree/main/trae-acp-provider
+https://github.com/linw212/alma-acp-plugins/tree/main/grok-acp-provider
 ```
 
-> 使用 `acp-quota-hub` 聚合显示时，建议在 `deveco-acp-provider`、`mcode-acp-provider`、`codebuddy-acp-provider` 与 `trae-acp-provider` 的插件设置中将 `showQuotaStatusBar` 关闭、`quotaRefreshIntervalMinutes` 设为 `0`（避免输入框重复占位与重复轮询）。使用下方方式二的一键脚本会自动完成该设置。
+> 使用 `acp-quota-hub` 聚合显示时，建议在 `deveco-acp-provider`、`mcode-acp-provider`、`codebuddy-acp-provider`、`trae-acp-provider` 与 `grok-acp-provider` 的插件设置中将 `showQuotaStatusBar` 关闭、`quotaRefreshIntervalMinutes` 设为 `0`（避免输入框重复占位与重复轮询）。使用下方方式二的一键脚本会自动完成该设置。
 
-### 方式二：一键脚本批量安装 / 更新（6 个插件一次装齐并自动授权启用）
+### 方式二：一键脚本批量安装 / 更新（7 个插件一次装齐并自动授权启用）
 
 #### Windows（PowerShell）
 

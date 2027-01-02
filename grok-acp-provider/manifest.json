@@ -1,0 +1,109 @@
+{
+  "id": "grok-acp-provider",
+  "name": "Grok ACP Provider",
+  "version": "1.0.0",
+  "description": "Manages xAI Grok CLI (grok agent stdio) as a native ACP model provider in Alma with automatic launcher resolution, login verification, model/effort discovery, and local session usage summary (tokens & cost).",
+  "author": "linwan",
+  "main": "main.ts",
+  "engines": {
+    "alma": ">=0.1.0"
+  },
+  "type": ["provider", "integration", "ui"],
+  "permissions": [
+    "providers:manage",
+    "network:localhost",
+    "process:spawn",
+    "notifications",
+    "settings:read",
+    "settings:write"
+  ],
+  "activationEvents": ["onStartup"],
+  "keywords": ["grok", "grok-cli", "grok-build", "xai", "acp", "provider", "cli"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "sync",
+        "title": "Sync Grok ACP Provider & Models",
+        "category": "Grok ACP"
+      },
+      {
+        "id": "authStatus",
+        "title": "Check Grok Login Status",
+        "category": "Grok ACP"
+      },
+      {
+        "id": "test",
+        "title": "Test Grok ACP Connection",
+        "category": "Grok ACP"
+      },
+      {
+        "id": "configure",
+        "title": "Configure Grok ACP Options",
+        "category": "Grok ACP"
+      },
+      {
+        "id": "remove",
+        "title": "Remove Grok ACP Provider",
+        "category": "Grok ACP"
+      },
+      {
+        "id": "quota",
+        "title": "Show Grok Login & Usage",
+        "category": "Grok ACP"
+      },
+      {
+        "id": "refreshQuota",
+        "title": "Refresh Grok Login & Usage",
+        "category": "Grok ACP"
+      }
+    ],
+    "configuration": {
+      "title": "Grok ACP Provider",
+      "properties": {
+        "providerId": {
+          "type": "string",
+          "default": "grok-acp",
+          "description": "Provider ID registered in Alma (default: grok-acp)"
+        },
+        "providerName": {
+          "type": "string",
+          "default": "Grok CLI (ACP)",
+          "description": "Display name shown in Alma Settings -> Providers and model picker"
+        },
+        "binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional override path to the Grok CLI executable (grok / grok.exe) or its install directory. Leave blank to auto-detect from PATH and ~/.grok/bin."
+        },
+        "permissionMode": {
+          "type": "string",
+          "default": "auto",
+          "enum": ["auto", "default", "acceptEdits", "dontAsk", "bypassPermissions", "plan", "config"],
+          "description": "Passed to grok --permission-mode <mode> before 'agent stdio'. Use 'config' to omit the flag and inherit ~/.grok/config.toml."
+        },
+        "autoSyncOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically ensure the Grok ACP provider exists and refresh models on Alma startup"
+        },
+        "autoEnableNewModels": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically enable discovered models when none (or only the fallback default) are enabled"
+        },
+        "showQuotaStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Grok login status & local usage in the chat composer status bar"
+        },
+        "quotaRefreshIntervalMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "Auto-refresh Grok login status & local usage every N minutes (0 to disable periodic refresh)"
+        }
+      }
+    }
+  }
+}
